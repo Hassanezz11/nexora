@@ -69,6 +69,80 @@
       <p class="source">Périmètre établi à partir du README, des documents techniques et de l’état du code de la branche nexora.</p>
       <footer><span>Contexte et cahier des charges</span><span>03 / 10</span></footer>
     </section>
+    <section class="page" id="fonctionnel">
+      <div class="running"><strong>NEXORA</strong><span>Parcours utilisateur</span></div>
+      <div class="eyebrow">Chapitre 02</div>
+      <h2>Planifier et progresser</h2>
+      <p>Deux modules accompagnent les actions à court terme et les routines à long terme. Chaque écran permet d’ajouter, de consulter et de mettre à jour des éléments persistés sur le téléphone.</p>
+      <div class="screens">
+        <figure><img src="../screenshots/28-tasks-checklist-repeat.png" alt="Liste des tâches avec répétition et checklist"><figcaption>Tâches et checklists</figcaption></figure>
+        <figure><img src="../screenshots/35-habits-list-plus.png" alt="Liste des habitudes et progression"><figcaption>Habitudes du jour</figcaption></figure>
+        <figure><img src="../screenshots/32-habit-year-notes.png" alt="Vue annuelle et notes d’une habitude"><figcaption>Historique annuel</figcaption></figure>
+      </div>
+      <h3>Tasks &amp; Daily Planner</h3>
+      <p>Les vues Aujourd’hui, À venir, En retard et Toutes facilitent la priorisation. Une tâche peut contenir une checklist, des étiquettes, une échéance et un rappel. La recherche traverse les listes et ignore la casse et les accents. Lorsqu’une tâche périodique est terminée, l’application génère sa prochaine occurrence.</p>
+      <h3>Habits Tracker</h3>
+      <p>Une habitude suit une fréquence quotidienne, des jours de semaine ou un intervalle personnalisé. La progression peut être binaire ou chiffrée. Le calendrier, les séries et la vue annuelle aident à mesurer la régularité, tandis que les notes documentent les pointages.</p>
+      <p class="source">Figures 1 à 3 — Captures issues du dossier <code>docs/screenshots</code>.</p>
+      <footer><span>Fonctionnalités</span><span>04 / 10</span></footer>
+    </section>
+    <section class="page">
+      <div class="running"><strong>NEXORA</strong><span>Parcours utilisateur</span></div>
+      <div class="eyebrow">Chapitre 02 · Suite</div>
+      <h2>Finances et tableau de bord</h2>
+      <p>Le suivi financier permet de saisir manuellement les revenus et dépenses en dirhams marocains (MAD). Les comptes, catégories, filtres et rapports mensuels donnent une vue structurée de ces opérations.</p>
+      <div class="screens">
+        <figure><img src="../screenshots/36-finance-accounts.png" alt="Comptes et virements"><figcaption>Comptes et transferts</figcaption></figure>
+        <figure><img src="../screenshots/37-finance-goals.png" alt="Objectifs d’épargne"><figcaption>Objectifs d’épargne</figcaption></figure>
+        <figure><img src="../screenshots/21-dashboard-productivity.png" alt="Tableau de bord et productivité"><figcaption>Tableau de bord</figcaption></figure>
+      </div>
+      <h3>Finance Tracker et Finance+</h3>
+      <p>Les budgets mensuels disposent de seuils d’alerte à 80 % et 100 %. Les transferts modifient les soldes des comptes sans gonfler les revenus ni les dépenses. Le module prend aussi en charge les opérations récurrentes, les objectifs d’épargne et les catégories personnalisées.</p>
+      <div class="callout"><strong>Indicateur de productivité</strong><p>Le tableau de bord combine le taux de tâches réalisées et le taux d’habitudes accomplies, chacun pondéré à 50 %. Si un seul module a des éléments prévus, il représente l’intégralité du score. Un jour sans élément prévu n’a pas de score.</p></div>
+      <p class="source">Figures 4 à 6 — Captures d’écran du dépôt. Calcul basé sur <code>ProductivityCalculator.java</code>.</p>
+      <footer><span>Fonctionnalités</span><span>05 / 10</span></footer>
+    </section>
+    <section class="page" id="architecture">
+      <div class="running"><strong>NEXORA</strong><span>Conception technique</span></div>
+      <div class="eyebrow">Chapitre 03</div>
+      <h2>Architecture logicielle</h2>
+      <p>L’architecture MVVM (Model–View–ViewModel) sépare l’affichage, l’état de l’interface et les traitements. La couche Repository fournit un accès cohérent aux données et encapsule les opérations de persistance.</p>
+      <div class="steps" aria-label="Chaîne de traitement : interface, ViewModel, règles et dépôt, Room et SQLite">
+        <span>Fragment<br>+ XML</span><b>→</b><span>ViewModel<br>LiveData</span><b>→</b><span>Domaine<br>Repository</span><b>→</b><span>Room<br>SQLite</span>
+      </div>
+      <p class="source">Figure 7 — Schéma simplifié de la structure MVVM utilisée par les modules de NEXORA.</p>
+      <h3>Choix technologiques</h3>
+      <table><thead><tr><th>Technologie</th><th>Rôle</th></tr></thead><tbody>
+        <tr><td>Java 17</td><td>Langage du code applicatif et des règles métier.</td></tr>
+        <tr><td>XML / Material 3</td><td>Interfaces natives, composants, navigation et thèmes.</td></tr>
+        <tr><td>AndroidX Lifecycle</td><td>ViewModel et LiveData pour l’état observable.</td></tr>
+        <tr><td>Room / SQLite</td><td>Base embarquée, DAO et migrations versionnées.</td></tr>
+        <tr><td>AlarmManager / WorkManager</td><td>Rappels locaux, tâches différées et restauration des alarmes.</td></tr>
+        <tr><td>Gradle / AGP</td><td>Compilation et gestion des dépendances, minSdk 26, cible 37.</td></tr>
+      </tbody></table>
+      <h3>Organisation du code</h3>
+      <p>Le package <code>feature</code> contient les modules fonctionnels. Les sous-packages <code>ui</code>, <code>domain</code> et <code>data</code> isolent les responsabilités. <code>core</code> mutualise la gestion du temps, de l’argent, des notifications et de la base. <code>AppContainer</code> instancie les dépendances de manière explicite.</p>
+      <p class="source">Références : <code>app/build.gradle.kts</code>, <code>app/src/main/java/com/nexora/app/</code>, dossier UML du dépôt.</p>
+      <footer><span>Architecture logicielle</span><span>06 / 10</span></footer>
+    </section>
+    <section class="page" id="donnees">
+      <div class="running"><strong>NEXORA</strong><span>Conception technique</span></div>
+      <div class="eyebrow">Chapitre 04</div>
+      <h2>Modèle de données</h2>
+      <p>La base de données Room <code>nexora.db</code> centralise les données métiers. Le schéma actuel est en version 7 et comporte treize tables, réparties selon les fonctionnalités suivantes.</p>
+      <table><thead><tr><th>Ensemble</th><th>Tables principales</th><th>Informations</th></tr></thead><tbody>
+        <tr><td>Profil</td><td><code>user_profile</code></td><td>Nom, thème, solde initial.</td></tr>
+        <tr><td>Tâches</td><td><code>task_category</code>, <code>task</code>, <code>subtask</code></td><td>Échéances, statuts, catégories, répétitions et checklist.</td></tr>
+        <tr><td>Habitudes</td><td><code>habit</code>, <code>habit_completion</code></td><td>Fréquence, cible et progression par date.</td></tr>
+        <tr><td>Finances</td><td><code>finance_category</code>, <code>transactions</code>, <code>budget</code>, <code>account</code></td><td>Montants, comptes, soldes, catégories et limites.</td></tr>
+        <tr><td>Finance+</td><td><code>transfer</code>, <code>savings_goal</code>, <code>recurring_transaction</code></td><td>Transferts, objectifs et opérations récurrentes.</td></tr>
+      </tbody></table>
+      <h3>Intégrité et migration</h3>
+      <p>Les relations entre tâches et sous-tâches, ainsi qu’entre habitudes et pointages, préservent les liens logiques entre les données. Les migrations successives de v1 à v7 sont déclarées dans Room avec des schémas JSON exportés, permettant de mettre à jour la structure en conservant les données existantes.</p>
+      <div class="callout"><strong>Précision des calculs monétaires</strong><p>Les montants sont stockés sous forme d’entiers en centimes. Par exemple, 125,50 MAD correspond à 12 550 centimes. Cette représentation évite les écarts d’arrondi liés aux nombres flottants.</p></div>
+      <p class="source">Références : <code>NexoraDatabase.java</code> et schéma Room v7 dans <code>app/schemas</code>.</p>
+      <footer><span>Modélisation et persistance</span><span>07 / 10</span></footer>
+    </section>
   </main>
 </body>
 </html>
