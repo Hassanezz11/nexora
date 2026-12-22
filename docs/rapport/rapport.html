@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXORA – Rapport de projet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="page cover" aria-label="Page de garde">
+      <img class="cover-logo" src="emsi.webp" alt="École Marocaine des Sciences de l’Ingénieur - EMSI">
+      <div class="cover-band">
+        <div class="eyebrow">Rapport de projet informatique</div>
+        <h1>NEXORA</h1>
+        <p class="subtitle">Conception et réalisation d’un assistant personnel Android</p>
+        <p class="cover-note">Organisation quotidienne · Suivi des habitudes · Gestion financière</p>
+      </div>
+      <div class="cover-meta">
+        <div><small>Établissement</small><strong>EMSI</strong></div>
+        <div><small>Année universitaire</small><strong>2026 – 2027</strong></div>
+        <div><small>Domaine</small><strong>Développement mobile</strong></div>
+        <div><small>Application étudiée</small><strong>NEXORA · Version 1.0</strong></div>
+        <div><small>Réalisé par</small><strong>....................................</strong></div>
+        <div><small>Encadré par</small><strong>....................................</strong></div>
+      </div>
+      <footer><span>Rapport technique</span><span>22 décembre 2026</span></footer>
+    </section>
+    <section class="page" id="resume">
+      <div class="running"><strong>NEXORA</strong><span>Rapport de projet</span></div>
+      <div class="eyebrow">Présentation générale</div>
+      <h2>Résumé</h2>
+      <p class="lead">NEXORA est une application Android native qui réunit des outils de planification, de suivi des habitudes et de gestion du budget personnel au sein d’une interface unifiée.</p>
+      <p>Le projet répond au besoin de disposer d’une vision quotidienne des activités, des objectifs et des finances. L’application privilégie le fonctionnement hors connexion et conserve les informations dans une base de données locale. Elle s’appuie sur Java, les interfaces XML, l’architecture MVVM et Room.</p>
+      <p>Ce rapport présente les besoins, les fonctionnalités, les choix de conception, les mécanismes de sécurité et les moyens de validation disponibles dans le dépôt.</p>
+      <div class="callout"><strong>Mots-clés</strong><p>Android, Java, MVVM, Room, SQLite, productivité, finances personnelles, stockage local.</p></div>
+      <h3>Sommaire</h3>
+      <ol class="toc">
+        <li><a href="#contexte">1. Contexte et cahier des charges</a><span>03</span></li>
+        <li><a href="#fonctionnel">2. Fonctionnalités et parcours utilisateur</a><span>04</span></li>
+        <li><a href="#architecture">3. Architecture et choix techniques</a><span>06</span></li>
+        <li><a href="#donnees">4. Modélisation et persistance</a><span>07</span></li>
+        <li><a href="#securite">5. Sécurité et confidentialité</a><span>08</span></li>
+        <li><a href="#validation">6. Tests et validation</a><span>09</span></li>
+        <li><a href="#bilan">7. Bilan et perspectives</a><span>10</span></li>
+      </ol>
+      <footer><span>Présentation générale</span><span>02 / 10</span></footer>
+    </section>
+    <section class="page" id="contexte">
+      <div class="running"><strong>NEXORA</strong><span>Cahier des charges</span></div>
+      <div class="eyebrow">Chapitre 01</div>
+      <h2>Contexte et objectifs</h2>
+      <p>La gestion des obligations, des routines et des dépenses s’effectue souvent au moyen de plusieurs outils distincts. Cette dispersion rend le suivi quotidien moins pratique, particulièrement lorsque les informations utiles sont consultées à des moments différents de la journée.</p>
+      <p>NEXORA propose un point d’accès unique, utilisable sans réseau, qui rassemble ces usages avec des indicateurs synthétiques et des actions rapides.</p>
+      <h3>Besoins fonctionnels</h3>
+      <div class="grid">
+        <div class="card"><h3>Planifier</h3><p>Organiser les tâches avec échéances, catégories, priorités, rappels et répétitions.</p></div>
+        <div class="card"><h3>Construire des habitudes</h3><p>Définir une fréquence ou une cible, enregistrer la progression et consulter l’historique.</p></div>
+        <div class="card"><h3>Suivre les finances</h3><p>Enregistrer des mouvements, établir un budget et suivre des objectifs d’épargne.</p></div>
+        <div class="card"><h3>Piloter la journée</h3><p>Afficher les prochaines tâches, les habitudes et la situation financière sur le tableau de bord.</p></div>
+      </div>
+      <h3>Critères non fonctionnels</h3>
+      <table><thead><tr><th>Critère</th><th>Réponse du projet</th></tr></thead><tbody>
+        <tr><td>Disponibilité</td><td>Fonctionnement hors connexion et stockage local.</td></tr>
+        <tr><td>Maintenabilité</td><td>Séparation des couches, règles métier testables et migrations de base.</td></tr>
+        <tr><td>Ergonomie</td><td>Navigation commune, thèmes clair et sombre, accès rapide aux actions.</td></tr>
+        <tr><td>Confidentialité</td><td>Verrouillage optionnel, sauvegarde locale et absence de compte distant.</td></tr>
+      </tbody></table>
+      <p class="source">Périmètre établi à partir du README, des documents techniques et de l’état du code de la branche nexora.</p>
+      <footer><span>Contexte et cahier des charges</span><span>03 / 10</span></footer>
+    </section>
+  </main>
+</body>
+</html>
