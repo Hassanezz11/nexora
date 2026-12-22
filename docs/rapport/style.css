@@ -56,6 +56,8 @@ figcaption { text-align: center; font-size: 8.8pt; color: var(--muted); margin-t
 .screens figure { margin: 0; }
 .screens img { max-height: 96mm; border: 1px solid var(--line); border-radius: 3mm; }
 .source { color: var(--muted); font-size: 9pt; }
+.metric { color: var(--deep); font-size: 36pt; font-weight: 700; line-height: 1.1; letter-spacing: -.06em; margin: 2mm 0; }
+.command { background: var(--wash); padding: 3mm 4mm; border-radius: 2mm; }
 code { font: 9pt Consolas, monospace; overflow-wrap: anywhere; }
 .steps { display: flex; gap: 2mm; align-items: center; margin: 5mm 0; }
 .steps span { flex: 1; background: var(--wash); border: 1px solid var(--line); padding: 4mm 2mm; text-align: center; color: var(--deep); font-weight: 600; font-size: 10pt; }

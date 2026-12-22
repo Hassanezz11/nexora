@@ -143,6 +143,69 @@
       <p class="source">Références : <code>NexoraDatabase.java</code> et schéma Room v7 dans <code>app/schemas</code>.</p>
       <footer><span>Modélisation et persistance</span><span>07 / 10</span></footer>
     </section>
+    <section class="page" id="securite">
+      <div class="running"><strong>NEXORA</strong><span>Protection des données</span></div>
+      <div class="eyebrow">Chapitre 05</div>
+      <h2>Sécurité et confidentialité</h2>
+      <p>L’absence d’autorisation <code>INTERNET</code> dans le manifeste et la persistance locale correspondent au choix d’une application hors connexion. Les données restent dans le stockage privé de l’application, sauf export ou transfert choisi par l’utilisateur.</p>
+      <div class="grid">
+        <div class="card"><h3>Accès à l’application</h3><p>PIN de 4 à 6 chiffres, haché avec PBKDF2 et un sel. Verrouillage automatique et temporisation après plusieurs essais infructueux. L’empreinte digitale est disponible à partir d’Android 10.</p></div>
+        <div class="card"><h3>Protection de l’affichage</h3><p>Le verrouillage peut masquer le contenu dans les applications récentes et empêcher les captures. Les widgets affichent un message de verrouillage lorsque cette protection est active.</p></div>
+        <div class="card"><h3>Sauvegarde</h3><p>Export JSON via le sélecteur de fichiers Android. Protection facultative par mot de passe, avec dérivation de clé PBKDF2 et chiffrement authentifié AES-256-GCM.</p></div>
+        <div class="card"><h3>Restauration et export</h3><p>Contrôle de version et validation des données avant une restauration transactionnelle. Export CSV des tâches et des transactions, compatible avec les tableurs.</p></div>
+      </div>
+      <h3>Rappels et continuité de service</h3>
+      <p>AlarmManager déclenche les rappels de tâches et d’habitudes. WorkManager contribue à la reprogrammation après redémarrage. Les alarmes précises dépendent des autorisations Android, avec un mode de repli lorsque celles-ci sont refusées.</p>
+      <div class="callout"><strong>Limite de récupération</strong><p>Le PIN oublié ne peut pas être récupéré. La procédure prévue efface les données locales pour réinitialiser l’application. Une sauvegarde protégée nécessite également son mot de passe pour être restaurée.</p></div>
+      <p class="source">Références : <code>PinHasher.java</code>, <code>BackupCrypto.java</code>, <code>AndroidManifest.xml</code> et <a href="https://github.com/Hassanezz11/nexora/blob/nexora/docs/PRIVACY.md">docs/PRIVACY.md</a>.</p>
+      <footer><span>Sécurité et confidentialité</span><span>08 / 10</span></footer>
+    </section>
+    <section class="page" id="validation">
+      <div class="running"><strong>NEXORA</strong><span>Qualité logicielle</span></div>
+      <div class="eyebrow">Chapitre 06</div>
+      <h2>Tests et validation</h2>
+      <p>Le projet comporte des tests unitaires JUnit et des tests instrumentés AndroidX/Espresso. Les premiers vérifient les règles métier de manière isolée. Les seconds exercent les DAO Room, les migrations, les interactions et les services Android.</p>
+      <div class="grid">
+        <div class="card"><div class="eyebrow">Tests unitaires</div><div class="metric">533</div><p>Règles, calculs, dépôts et ViewModel.</p></div>
+        <div class="card"><div class="eyebrow">Tests instrumentés</div><div class="metric">150</div><p>Base réelle, parcours UI et rappels.</p></div>
+      </div>
+      <p class="source">Nombres déclarés dans le README du dépôt à la phase 14. Cette rédaction s’appuie sur l’existant et ne représente pas une nouvelle exécution des tests Android.</p>
+      <table><thead><tr><th>Cas à valider</th><th>Comportement attendu</th></tr></thead><tbody>
+        <tr><td>Tâche répétitive terminée</td><td>Création d’une seule occurrence suivante, suppression de la copie intacte en cas d’annulation.</td></tr>
+        <tr><td>Habitude avec une fréquence</td><td>Calcul des séries selon les jours prévus et respect de la cible.</td></tr>
+        <tr><td>Transfert entre deux comptes</td><td>Variation des soldes, sans modifier les revenus, dépenses ou budgets.</td></tr>
+        <tr><td>Sauvegarde endommagée</td><td>Refus de la restauration et conservation des données existantes.</td></tr>
+        <tr><td>Migration de v1 à v7</td><td>Structure mise à jour avec maintien des données conformes.</td></tr>
+      </tbody></table>
+      <h3>Reproduction sur Windows</h3>
+      <p class="command"><code>.\gradlew.bat :app:testDebugUnitTest :app:lintDebug</code><br><code>.\gradlew.bat :app:connectedDebugAndroidTest</code></p>
+      <p class="source">Tests instrumentés : émulateur ou appareil connecté. Détails des tests dans le <a href="https://github.com/Hassanezz11/nexora/blob/nexora/README.md">README.md</a>.</p>
+      <footer><span>Tests et validation</span><span>09 / 10</span></footer>
+    </section>
+    <section class="page" id="bilan">
+      <div class="running"><strong>NEXORA</strong><span>Conclusion</span></div>
+      <div class="eyebrow">Chapitre 07</div>
+      <h2>Bilan et perspectives</h2>
+      <p class="lead">NEXORA offre une solution intégrée pour effectuer le suivi des tâches, des habitudes et des finances personnelles à partir d’un appareil Android.</p>
+      <p>Les phases 0 à 14 décrites dans le dépôt couvrent la fondation technique, les modules fonctionnels, leur intégration au tableau de bord, la préparation de la distribution et les extensions récentes. La séparation des couches métier et de présentation, la base versionnée et les tests constituent une base pour les évolutions futures.</p>
+      <h3>Limites identifiées</h3>
+      <ul>
+        <li>Les interfaces de la version étudiée sont actuellement en anglais.</li>
+        <li>La synchronisation multi-appareils et les comptes en ligne ne sont pas implémentés.</li>
+        <li>La publication nécessite encore la signature et les étapes de diffusion du projet.</li>
+      </ul>
+      <h3>Évolutions proposées dans la feuille de route</h3>
+      <div class="grid">
+        <div class="card"><h3>Learning Tracker</h3><p>Suivi des compétences, cours, sessions d’étude et temps de concentration.</p></div>
+        <div class="card"><h3>Analyse et motivation</h3><p>Bilans hebdomadaires, historique de productivité et objectifs de régularité.</p></div>
+        <div class="card"><h3>Synchronisation optionnelle</h3><p>Compte distant et cohérence des données sur plusieurs appareils, avec un nouveau périmètre de confidentialité.</p></div>
+        <div class="card"><h3>Assistant intelligent</h3><p>Accompagnement personnalisé, dont la réalisation et les dépendances restent à étudier.</p></div>
+      </div>
+      <h3>Références</h3>
+      <p class="source"><a href="https://github.com/Hassanezz11/nexora/blob/nexora/README.md">README.md</a> · <a href="https://github.com/Hassanezz11/nexora/blob/nexora/docs/NEXORA-UML-Diagrams.pdf">Dossier UML</a> · <a href="https://github.com/Hassanezz11/nexora/blob/nexora/docs/ROADMAP-v2.md">Feuille de route v2</a> · <a href="https://github.com/Hassanezz11/nexora/blob/nexora/docs/RELEASE.md">Préparation de la version</a> · <a href="https://github.com/Hassanezz11/nexora/tree/nexora/app/src/main/java/com/nexora/app">Code source de l’application</a>. État étudié : commit <code>6c8bab7</code>, branche <code>nexora</code>.</p>
+      <footer><span>Bilan et perspectives</span><span>10 / 10</span></footer>
+    </section>
+
   </main>
 </body>
 </html>
