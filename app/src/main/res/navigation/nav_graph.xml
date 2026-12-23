@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- Top-level destinations: ids match res/menu/bottom_nav.xml. -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.nexora.app.feature.dashboard.ui.DashboardFragment"
+        android:label="@string/nav_dashboard" />
+
+    <fragment
+        android:id="@+id/tasksFragment"
+        android:name="com.nexora.app.feature.tasks.ui.TasksFragment"
+        android:label="@string/nav_tasks" />
+
+    <fragment
+        android:id="@+id/habitsFragment"
+        android:name="com.nexora.app.feature.habits.ui.HabitsFragment"
+        android:label="@string/nav_habits" />
+
+    <fragment
+        android:id="@+id/financeFragment"
+        android:name="com.nexora.app.feature.finance.ui.FinanceFragment"
+        android:label="@string/nav_finance" />
+
+    <!-- First launch and settings -->
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.nexora.app.feature.settings.ui.OnboardingFragment"
+        android:label="@string/onboarding_title" />
+
+    <fragment
+        android:id="@+id/securityFragment"
+        android:name="com.nexora.app.feature.security.ui.SecurityFragment"
+        android:label="@string/settings_security" />
+
+    <fragment
+        android:id="@+id/dataFragment"
+        android:name="com.nexora.app.feature.backup.ui.DataFragment"
+        android:label="@string/backup_title" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.nexora.app.feature.settings.ui.SettingsFragment"
+        android:label="@string/settings_title" />
+
+    <!-- Finance+ screens -->
+    <fragment android:id="@+id/accountsFragment" android:name="com.nexora.app.feature.finance.ui.AccountsFragment" android:label="@string/accounts_title" />
+    <fragment android:id="@+id/goalsFragment" android:name="com.nexora.app.feature.finance.ui.GoalsFragment" android:label="@string/goals_title" />
+    <fragment android:id="@+id/recurringFragment" android:name="com.nexora.app.feature.finance.ui.RecurringFragment" android:label="@string/recurring_title" />
+    <fragment android:id="@+id/categoriesFragment" android:name="com.nexora.app.feature.finance.ui.CategoriesFragment" android:label="@string/categories_title" />
+
+    <!-- Finance screens -->
+    <fragment
+        android:id="@+id/transactionEditorFragment"
+        android:name="com.nexora.app.feature.finance.ui.TransactionEditorFragment"
+        android:label="@string/transaction_editor_new_title">
+        <argument
+            android:name="transactionId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="type"
+            android:defaultValue="EXPENSE"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/budgetEditorFragment"
+        android:name="com.nexora.app.feature.finance.ui.BudgetEditorFragment"
+        android:label="@string/budget_editor_new_title">
+        <argument
+            android:name="budgetId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="month"
+            android:defaultValue="0"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- Habit screens -->
+    <fragment
+        android:id="@+id/habitEditorFragment"
+        android:name="com.nexora.app.feature.habits.ui.HabitEditorFragment"
+        android:label="@string/habit_editor_new_title">
+        <argument
+            android:name="habitId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/habitDetailFragment"
+        android:name="com.nexora.app.feature.habits.ui.HabitDetailFragment"
+        android:label="@string/nav_habits">
+        <argument
+            android:name="habitId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <!-- Task screens -->
+    <fragment
+        android:id="@+id/taskEditorFragment"
+        android:name="com.nexora.app.feature.tasks.ui.TaskEditorFragment"
+        android:label="@string/task_editor_new_title">
+        <argument
+            android:name="taskId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/taskInsightsFragment"
+        android:name="com.nexora.app.feature.tasks.ui.TaskInsightsFragment"
+        android:label="@string/tasks_insights" />
+</navigation>

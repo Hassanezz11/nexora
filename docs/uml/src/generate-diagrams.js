@@ -133,7 +133,7 @@ function box(x, y, w, h, title, lines = [], status = 'planned') {
 
 function legend(x, y) {
   return `<rect x="${x}" y="${y}" width="14" height="12" fill="${HDR.done}" stroke="#15803d"/>`
-    + tx(x + 20, y + 10, 'implemented (Phase 1)', { c: 's' })
+    + tx(x + 20, y + 10, 'implemented', { c: 's' })
     + `<rect x="${x + 160}" y="${y}" width="14" height="12" fill="${HDR.planned}" stroke="#64748b"/>`
     + tx(x + 180, y + 10, 'planned', { c: 's' });
 }
@@ -191,22 +191,23 @@ function architecture() {
   const p = [];
   p.push(pkg(20, 45, 960, 625, 'com.nexora.app', 'none'));
   p.push(pkg(40, 85, 210, 80, 'app (root)', 'done', ['NexoraApp (Application)', 'MainActivity (single activity)']));
-  p.push(pkg(380, 85, 240, 80, 'feature.dashboard', 'planned', ['ui: DashboardFragment,', 'DashboardViewModel, UiState']));
+  p.push(pkg(380, 85, 240, 80, 'feature.dashboard', 'done', ['ui: DashboardFragment,', 'DashboardViewModel, UiState']));
   p.push(pkg(750, 85, 210, 80, 'di', 'done', ['AppContainer (manual DI)']));
   p.push(legend(700, 182));
 
   const feats = [
-    { n: 'feature.tasks', d: ['TaskRules', 'TaskValidator', 'TaskStats'], data: ['Entity', 'Dao', 'Repository'], s: 'planned' },
-    { n: 'feature.habits', d: ['HabitSchedule', 'StreakCalculator', 'HabitStats'], data: ['Entity', 'Dao', 'Repository'], s: 'planned' },
-    { n: 'feature.finance', d: ['BudgetEvaluator', 'FinanceSummary', 'TxValidator'], data: ['Entity', 'Dao', 'Repository'], s: 'planned' },
-    { n: 'feature.settings', d: ['ProfileValidator'], data: ['Entity ✓', 'Dao ✓', 'Repository'], s: 'planned', dataDone: true },
+    { n: 'feature.tasks', d: ['TaskRules', 'TaskValidator', 'ListBuilder', 'StatsCalculator'], data: ['Entity', 'Dao', 'Repository'], s: 'done', allDone: true },
+    { n: 'feature.habits', d: ['HabitSchedule', 'StreakCalculator', 'HabitStats'], data: ['Entity', 'Dao', 'Repository'], s: 'done', allDone: true },
+    { n: 'feature.finance', d: ['BudgetEvaluator', 'FinanceCalc', 'TxValidator'], data: ['Entity', 'Dao', 'Repository'], s: 'done', allDone: true },
+    { n: 'feature.settings', d: ['ProfileValidator'], data: ['Entity', 'Dao', 'Repository'], s: 'done', allDone: true },
   ];
   feats.forEach((f, i) => {
     const x = 40 + i * 235, y = 210;
+    const st = f.allDone ? 'done' : 'planned';
     p.push(pkg(x, y, 215, 235, f.n, f.s));
-    p.push(box(x + 10, y + 32, 195, 62, 'ui', ['Fragments, XML layouts', 'ViewModels + UiState'], 'planned'));
-    p.push(box(x + 10, y + 115, 110, 110, 'domain', f.d, 'planned'));
-    p.push(box(x + 128, y + 115, 77, 110, 'data', f.data, f.dataDone ? 'done' : 'planned'));
+    p.push(box(x + 10, y + 32, 195, 62, 'ui', ['Fragments, XML layouts', 'ViewModels + UiState'], st));
+    p.push(box(x + 10, y + 115, 110, 110, 'domain', f.d, st));
+    p.push(box(x + 128, y + 115, 77, 110, 'data', f.data, f.dataDone || f.allDone ? 'done' : 'planned'));
     p.push(ln([[x + 65, y + 94], [x + 65, y + 115]], { dash: true, end: 'open' }));
     p.push(ln([[x + 166, y + 94], [x + 166, y + 115]], { dash: true, end: 'open' }));
     p.push(ln([[x + 166, y + 225], [x + 166, 485]], { dash: true, end: 'open' }));
@@ -221,14 +222,14 @@ function architecture() {
 
   p.push(pkg(40, 485, 920, 165, 'core', 'none'));
   const core = [
-    ['database', ['NexoraDatabase', '(Room, v1)'], 'done'],
+    ['database', ['NexoraDatabase', '(Room, v4)'], 'done'],
     ['time', ['Clock', 'DeviceClock', 'TodayLiveData'], 'done'],
     ['money', ['Money', 'CurrencyCode', 'MoneyParser', 'MoneyFormatter'], 'done'],
     ['concurrency', ['AppExecutors'], 'done'],
     ['common', ['Result', 'Event'], 'done'],
-    ['notification', ['Channels', 'NotifHelper', 'Reminder-', 'Scheduler'], 'planned'],
-    ['work', ['BudgetCheck-', 'Worker', 'BootReceiver'], 'planned'],
-    ['ui.components', ['StatTileView', 'ProgressRing', 'Charts'], 'planned'],
+    ['notification', ['Channels', 'NotifHelper', 'AlarmScheduler', 'Receivers'], 'done'],
+    ['work', ['Reschedule-', 'Reminders-', 'Worker'], 'done'],
+    ['ui.components', ['StatTileView', 'EmptyState', 'BarChartView'], 'done'],
   ];
   core.forEach((c, i) => p.push(box(52 + i * 112, 520, 104, 115, c[0], c[1], c[2])));
 
@@ -295,17 +296,17 @@ function domainModel() {
   const W = 1280, H = 820;
   const p = [];
   const add = (o) => { const c = cls(o); p.push(c.svg); return c; };
-  add({ x: 30, y: 50, w: 250, name: 'TaskCategory', stereo: 'entity', attrs: ['id: long', 'name: String', 'iconKey: String', 'colorKey: String', 'isDefault: boolean', 'sortOrder: int'] });
-  add({ x: 30, y: 240, w: 250, name: 'Task', stereo: 'entity', attrs: ['id: long', 'uuid: String', 'title: String', 'description: String', 'priority: TaskPriority', 'status: TaskStatus', 'categoryId: long', 'dueDate: int (epochDay)', 'startTime: int (minutes)', 'reminderAt: long (millis)', 'completedAt: long', 'createdAt, updatedAt: long'] });
+  add({ x: 30, y: 50, w: 250, name: 'TaskCategory', stereo: 'entity', status: 'done', attrs: ['id: long', 'name: String', 'iconKey: String', 'colorKey: String', 'isDefault: boolean', 'sortOrder: int'] });
+  add({ x: 30, y: 240, w: 250, name: 'Task', stereo: 'entity', status: 'done', attrs: ['id: long', 'uuid: String', 'title: String', 'description: String', 'priority: TaskPriority', 'status: TaskStatus', 'categoryId: long', 'dueDate: int (epochDay)', 'startTime: int (minutes)', 'reminderAt: long (millis)', 'completedAt: long', 'createdAt, updatedAt: long'] });
   add({ x: 30, y: 520, w: 120, name: 'TaskPriority', stereo: 'enumeration', status: 'enum', attrs: ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] });
   add({ x: 160, y: 520, w: 130, name: 'TaskStatus', stereo: 'enumeration', status: 'enum', attrs: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'] });
-  add({ x: 360, y: 50, w: 250, name: 'Habit', stereo: 'entity', attrs: ['id: long', 'uuid: String', 'name: String', 'description: String', 'category: HabitCategory', 'frequencyType: HabitFrequency', 'daysOfWeekMask: int (Mon=1…Sun=64)', 'intervalDays: int', 'targetCount: int', 'targetUnit: String', 'startDate: int (epochDay)', 'isArchived: boolean', 'createdAt, updatedAt: long'] });
-  add({ x: 360, y: 370, w: 180, name: 'HabitCompletion', stereo: 'entity', attrs: ['id: long', 'habitId: long', 'date: int (epochDay)', 'count: int', 'completedAt: long'] });
+  add({ x: 360, y: 50, w: 250, name: 'Habit', stereo: 'entity', status: 'done', attrs: ['id: long', 'uuid: String', 'name: String', 'description: String', 'category: HabitCategory', 'frequencyType: HabitFrequency', 'daysOfWeekMask: int (Mon=1…Sun=64)', 'intervalDays: int', 'targetCount: int', 'targetUnit: String', 'startDate: int (epochDay)', 'isArchived: boolean', 'createdAt, updatedAt: long'] });
+  add({ x: 360, y: 370, w: 180, name: 'HabitCompletion', stereo: 'entity', status: 'done', attrs: ['id: long', 'habitId: long', 'date: int (epochDay)', 'count: int', 'completedAt: long'] });
   add({ x: 360, y: 530, w: 250, name: 'HabitFrequency', stereo: 'enumeration', status: 'enum', attrs: ['DAILY', 'WEEKLY_DAYS', 'INTERVAL (every N days)'] });
-  add({ x: 690, y: 50, w: 260, name: 'FinanceCategory', stereo: 'entity', attrs: ['id: long', 'name: String', 'type: TransactionType', 'iconKey: String', 'colorKey: String', 'isDefault: boolean'] });
-  add({ x: 690, y: 240, w: 260, name: 'FinanceTransaction', stereo: 'entity', attrs: ['id: long', 'uuid: String', 'type: TransactionType', 'amountMinor: long (centimes)', 'currency: String = "MAD"', 'categoryId: long', 'date: int (epochDay)', 'note: String', 'createdAt, updatedAt: long'] });
+  add({ x: 690, y: 50, w: 260, name: 'FinanceCategory', stereo: 'entity', status: 'done', attrs: ['id: long', 'name: String', 'type: TransactionType', 'iconKey: String', 'colorKey: String', 'isDefault: boolean'] });
+  add({ x: 690, y: 240, w: 260, name: 'FinanceTransaction', stereo: 'entity', status: 'done', attrs: ['id: long', 'uuid: String', 'type: TransactionType', 'amountMinor: long (centimes)', 'currency: String = "MAD"', 'categoryId: long', 'date: int (epochDay)', 'note: String', 'createdAt, updatedAt: long'] });
   add({ x: 690, y: 480, w: 160, name: 'TransactionType', stereo: 'enumeration', status: 'enum', attrs: ['INCOME', 'EXPENSE'] });
-  add({ x: 1010, y: 50, w: 240, name: 'Budget', stereo: 'entity', attrs: ['id: long', 'month: int (yyyymm)', 'categoryId: long (0 = overall)', 'limitMinor: long', 'lastAlertLevel: int'] });
+  add({ x: 1010, y: 50, w: 240, name: 'Budget', stereo: 'entity', status: 'done', attrs: ['id: long', 'month: int (yyyymm)', 'categoryId: long (0 = overall)', 'limitMinor: long', 'lastAlertLevel: int'] });
   add({ x: 1010, y: 240, w: 240, name: 'UserProfile', stereo: 'entity', status: 'done', attrs: ['id: int = 1', 'displayName: String', 'defaultCurrency: String', 'openingBalanceMinor: long', 'themeMode: String', 'createdAt: long', 'updatedAt: long'] });
 
   p.push(ln([[155, 188], [155, 240]]));
@@ -324,7 +325,7 @@ function domainModel() {
   p.push(tx(1004, 84, '0..*', { a: 'end', c: 's' }));
   p.push(tx(956, 104, '0..1', { c: 's' }));
 
-  p.push(note(1010, 420, 240, ['Green header: implemented (Phase 1)', 'Blue header: planned (Phases 3–5)', 'Yellow header: enumeration', 'Money = long minor units (MAD)']));
+  p.push(note(1010, 420, 240, ['Green header: implemented', 'Blue header: planned', 'Yellow header: enumeration', 'Money = long minor units (MAD)']));
 
   p.push(pkg(30, 650, 1220, 150, 'domain services (pure Java, unit-tested)', 'planned'));
   const svc = [
@@ -334,7 +335,7 @@ function domainModel() {
     ['BudgetEvaluator', ['+ alertLevel(spent, limit): Level', '+ remaining(spent, limit): Money']],
     ['ProductivityCalculator', ['+ score(taskSummary, habitProgress)']],
   ];
-  svc.forEach((s, i) => add({ x: 40 + i * 242, y: 685, w: 236, name: s[0], stereo: 'service', attrs: null, methods: s[1] }));
+  svc.forEach((s, i) => add({ x: 40 + i * 242, y: 685, w: 236, name: s[0], stereo: 'service', status: 'done', attrs: null, methods: s[1] }));
   return doc(W, H, 'class', 'Domain model (MVP)', p.join('\n'));
 }
 
@@ -374,13 +375,13 @@ function erDiagram() {
       + `<circle cx="${px + dx * 20}" cy="${py + dy * 20}" r="5" fill="#fff" stroke="#334155" stroke-width="1.3"/>`;
   };
   const T = 'TEXT', I = 'INTEGER';
-  tbl(30, 50, 250, 'task_category', [['id', I, 'PK'], ['name', T, 'UQ'], ['iconKey', T], ['colorKey', T], ['isDefault', I], ['sortOrder', I]]);
-  tbl(30, 250, 250, 'task', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['title', T], ['description', T], ['priority', T], ['status', T], ['categoryId', I, 'FK'], ['dueDate', I], ['startTime', I], ['reminderAt', I], ['completedAt', I], ['createdAt', I], ['updatedAt', I]]);
-  tbl(350, 50, 250, 'habit', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['name', T], ['description', T], ['category', T], ['frequencyType', T], ['daysOfWeekMask', I], ['intervalDays', I], ['targetCount', I], ['targetUnit', T], ['startDate', I], ['isArchived', I], ['archivedAt', I], ['createdAt', I], ['updatedAt', I]]);
-  tbl(350, 430, 250, 'habit_completion', [['id', I, 'PK'], ['habitId', I, 'FK'], ['date', I], ['count', I], ['completedAt', I]]);
-  tbl(670, 50, 250, 'finance_category', [['id', I, 'PK'], ['name', T], ['type', T], ['iconKey', T], ['colorKey', T], ['isDefault', I]]);
-  tbl(670, 250, 250, 'transactions', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['type', T], ['amountMinor', I], ['currency', T], ['categoryId', I, 'FK'], ['date', I], ['note', T], ['createdAt', I], ['updatedAt', I]]);
-  tbl(990, 50, 260, 'budget', [['id', I, 'PK'], ['month', I], ['categoryId', I], ['limitMinor', I], ['lastAlertLevel', I]]);
+  tbl(30, 50, 250, 'task_category', [['id', I, 'PK'], ['name', T, 'UQ'], ['iconKey', T], ['colorKey', T], ['isDefault', I], ['sortOrder', I]], 'done');
+  tbl(30, 250, 250, 'task', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['title', T], ['description', T], ['priority', T], ['status', T], ['categoryId', I, 'FK'], ['dueDate', I], ['startTime', I], ['reminderAt', I], ['completedAt', I], ['createdAt', I], ['updatedAt', I]], 'done');
+  tbl(350, 50, 250, 'habit', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['name', T], ['description', T], ['category', T], ['frequencyType', T], ['daysOfWeekMask', I], ['intervalDays', I], ['targetCount', I], ['targetUnit', T], ['startDate', I], ['isArchived', I], ['archivedAt', I], ['createdAt', I], ['updatedAt', I]], 'done');
+  tbl(350, 430, 250, 'habit_completion', [['id', I, 'PK'], ['habitId', I, 'FK'], ['date', I], ['count', I], ['completedAt', I]], 'done');
+  tbl(670, 50, 250, 'finance_category', [['id', I, 'PK'], ['name', T], ['type', T], ['iconKey', T], ['colorKey', T], ['isDefault', I]], 'done');
+  tbl(670, 250, 250, 'transactions', [['id', I, 'PK'], ['uuid', T, 'UQ'], ['type', T], ['amountMinor', I], ['currency', T], ['categoryId', I, 'FK'], ['date', I], ['note', T], ['createdAt', I], ['updatedAt', I]], 'done');
+  tbl(990, 50, 260, 'budget', [['id', I, 'PK'], ['month', I], ['categoryId', I], ['limitMinor', I], ['lastAlertLevel', I]], 'done');
   tbl(990, 250, 260, 'user_profile', [['id', I, 'PK'], ['displayName', T], ['defaultCurrency', T], ['openingBalanceMinor', I], ['themeMode', T], ['createdAt', I], ['updatedAt', I]], 'done');
 
   // task_category 1 —< task
